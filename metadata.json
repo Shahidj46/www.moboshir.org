@@ -1,0 +1,6 @@
+{
+  "name": "Alhaj Syed Moboshir Ali Multipurpose Islamic Madrasa",
+  "description": "Official bilingual website for Alhaj Syed Moboshir Ali Multipurpose Islamic Madrasa, Shekher Gaon, Moulvibazar, Sylhet — showcasing Quranic education, Lillah boarding, development initiatives, and transparent community reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
