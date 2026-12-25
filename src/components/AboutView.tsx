@@ -43,6 +43,27 @@ export function AboutView({
 
       {/* Editorial Narrative Body (matching screenshots 8 & 9 in modern layout) */}
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-16">
+        {/* ১. ভূমিকা ও প্রকল্পের লক্ষ্য */}
+        <section>
+          <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#093825] pb-3 border-b-[3px] border-[#093825] mb-6">
+            {ABOUT_CONTENT.introGoal.heading[lang]}
+          </h2>
+          <p className="text-[16px] sm:text-[17px] text-[#35443E] leading-[1.85] mb-6">
+            {ABOUT_CONTENT.introGoal.lead[lang]}
+          </p>
+          <div className="bg-[#EAF2EE] border-l-4 border-[#093825] px-5 sm:px-7 py-5 mb-6 rounded-r-md">
+            <p className="text-[15px] sm:text-[16.5px] text-[#1A2420] leading-[1.85]">
+              <strong className="font-semibold text-[#093825]">
+                {ABOUT_CONTENT.introGoal.coreGoalLabel[lang]}
+              </strong>{' '}
+              {ABOUT_CONTENT.introGoal.coreGoalText[lang]}
+            </p>
+          </div>
+          <p className="text-[16px] sm:text-[17px] text-[#35443E] leading-[1.85]">
+            {ABOUT_CONTENT.introGoal.closing[lang]}
+          </p>
+        </section>
+
         {/* পরিচিতি ও ইতিহাস */}
         <section>
           <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#093825] mb-3">

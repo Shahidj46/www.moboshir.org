@@ -17,6 +17,10 @@ import { ProjectsView } from './components/ProjectsView';
 import { TransparencyView } from './components/TransparencyView';
 import { GalleryView } from './components/GalleryView';
 import { ContactView } from './components/ContactView';
+import { ProfilesView } from './components/ProfilesView';
+import { SponsorStudentView } from './components/SponsorStudentView';
+import { MonthlyExpensesView } from './components/MonthlyExpensesView';
+import { FinancialReportsView } from './components/FinancialReportsView';
 import { Footer } from './components/Footer';
 import { ContributionModal } from './components/ContributionModal';
 import { BackToTopButton } from './components/BackToTopButton';
@@ -249,6 +253,36 @@ export default function App() {
             lang={lang}
             onToggleLang={handleToggleLang}
             onSubmitMessage={handleAddMessage}
+          />
+        )}
+        {activePage === 'profiles' && (
+          <ProfilesView
+            lang={lang}
+            onNavigate={handleNavigate}
+            onOpenContribute={handleOpenContribute}
+          />
+        )}
+        {activePage === 'sponsor' && (
+          <SponsorStudentView
+            lang={lang}
+            onNavigate={handleNavigate}
+            onOpenContribute={handleOpenContribute}
+          />
+        )}
+        {activePage === 'expenses' && (
+          <MonthlyExpensesView
+            lang={lang}
+            expenses={expenses}
+            onUpdateExpenses={setExpenses}
+            onNavigate={handleNavigate}
+            onOpenContribute={handleOpenContribute}
+          />
+        )}
+        {activePage === 'reports' && (
+          <FinancialReportsView
+            lang={lang}
+            contributions={contributions}
+            onVerifyContribution={handleVerifyContribution}
           />
         )}
       </main>

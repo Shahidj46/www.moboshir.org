@@ -13,11 +13,18 @@ interface NavbarProps {
 
 const NAV_ITEMS: { id: PageId; bn: string; en: string }[] = [
   { id: 'home', bn: 'হোম', en: 'Home' },
-  { id: 'about', bn: 'পরিচিতি', en: 'About' },
-  { id: 'projects', bn: 'প্রকল্প', en: 'Initiatives' },
-  { id: 'transparency', bn: 'স্বচ্ছতা', en: 'Transparency' },
+  { id: 'about', bn: 'পরিচিতি', en: 'About Us' },
+  { id: 'projects', bn: 'প্রকল্প', en: 'Projects' },
+  { id: 'sponsor', bn: 'শিক্ষার্থী স্পনসর', en: 'Sponsor a Student' },
+  { id: 'expenses', bn: 'মাসিক খরচ', en: 'Monthly Expenses' },
+  { id: 'reports', bn: 'আর্থিক প্রতিবেদন', en: 'Financial Reports' },
   { id: 'gallery', bn: 'গ্যালারি', en: 'Gallery' },
   { id: 'contact', bn: 'যোগাযোগ', en: 'Contact' },
+];
+
+const MOBILE_EXTRA_ITEMS: { id: PageId; bn: string; en: string }[] = [
+  { id: 'profiles', bn: 'শিক্ষক ও শিক্ষার্থী পরিচিতি', en: 'Our Students & Teachers' },
+  { id: 'transparency', bn: 'স্বচ্ছতা ও অ্যাডমিন নোটিশ', en: 'Transparency & Admin' },
 ];
 
 export function Navbar({
@@ -52,7 +59,7 @@ export function Navbar({
           : 'bg-[#093825]/96 backdrop-blur-md border-[#D99B1C]/40 text-white shadow-[0_8px_24px_-12px_rgba(6,33,22,0.5)]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4 xl:gap-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-3 xl:gap-5">
         {/* Zone 1: Brand mark (single-line wordmark + official circular seal) */}
         <button
           type="button"
@@ -66,14 +73,14 @@ export function Navbar({
             referrerPolicy="no-referrer"
             className="w-10 h-10 md:w-11 md:h-11 rounded-full object-contain shrink-0 ring-1 ring-[#EAB335]/60 bg-[#093825]"
           />
-          <span className="font-display font-semibold text-[12px] sm:text-sm xl:text-[15px] tracking-wide text-white truncate max-w-[155px] sm:max-w-[300px] lg:max-w-[260px] xl:max-w-none">
+          <span className="font-display font-semibold text-[12px] sm:text-sm xl:text-[14px] tracking-wide text-white truncate max-w-[155px] sm:max-w-[260px] xl:max-w-[220px] 2xl:max-w-[300px]">
             {INSTITUTION.name[lang]}
           </span>
         </button>
 
         {/* Zone 2: Clean single-line text nav links */}
         <nav
-          className="hidden lg:flex items-center gap-5 xl:gap-6 text-[14px] xl:text-[15px] font-medium"
+          className="hidden xl:flex items-center gap-3.5 2xl:gap-5 text-[13px] 2xl:text-[14px] font-medium"
           aria-label={lang === 'bn' ? 'প্রধান নেভিগেশন' : 'Primary navigation'}
         >
           {NAV_ITEMS.map((item) => {
@@ -121,7 +128,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-white hover:bg-white/10 transition-colors cursor-pointer"
             aria-label={lang === 'bn' ? 'মেনু খুলুন' : 'Toggle menu'}
             aria-expanded={mobileOpen}
           >
@@ -130,10 +137,10 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile / Tablet Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#062116] border-t border-[#D99B1C]/30 px-4 py-5 space-y-1.5 max-h-[calc(100svh-4rem)] overflow-y-auto">
-          {NAV_ITEMS.map((item) => {
+        <div className="xl:hidden bg-[#062116] border-t border-[#D99B1C]/30 px-4 py-5 space-y-1.5 max-h-[calc(100svh-4rem)] overflow-y-auto">
+          {[...NAV_ITEMS, ...MOBILE_EXTRA_ITEMS].map((item) => {
             const active = activePage === item.id;
             return (
               <button

@@ -263,7 +263,7 @@ export function HomeView({
           <span className="text-[#EAB335]/70" aria-hidden="true">·</span>
           <button
             type="button"
-            onClick={() => onNavigate('about')}
+            onClick={() => onNavigate('profiles')}
             className="text-[#EAB335] hover:underline underline-offset-4 cursor-pointer"
           >
             {lang === 'bn' ? 'শিক্ষক ও শিক্ষার্থী পরিচিতি →' : 'Teachers & Students →'}

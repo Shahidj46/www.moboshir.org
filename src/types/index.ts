@@ -4,9 +4,13 @@ export type PageId =
   | 'home'
   | 'about'
   | 'projects'
+  | 'sponsor'
+  | 'expenses'
+  | 'reports'
   | 'transparency'
   | 'gallery'
-  | 'contact';
+  | 'contact'
+  | 'profiles';
 
 export type FundCategory =
   | 'lillah-sponsor'
@@ -146,4 +150,40 @@ export interface NoticeRecord {
   body: string;
   highlights: string[];
   updatedAt: string;
+}
+
+export interface TeacherProfile {
+  id: string;
+  code: string;
+  initials: string;
+  name: LocalizedText;
+  role: LocalizedText;
+  qualification: LocalizedText;
+  experience: LocalizedText;
+  joinedYear: LocalizedText;
+  schedule: LocalizedText;
+  subjects: { bn: string[]; en: string[] };
+  bio: LocalizedText;
+  email: string;
+  phone: string;
+}
+
+export type StudentDivision = 'hifz' | 'noorani' | 'nazera';
+
+export interface StudentProfile {
+  id: string;
+  rollNo: string;
+  initials: string;
+  name: LocalizedText;
+  division: StudentDivision;
+  divisionLabel: LocalizedText;
+  age: number;
+  admissionYear: LocalizedText;
+  isResidential: boolean;
+  progressLabel: LocalizedText;
+  progressPct: number;
+  attendancePct: number;
+  mentor: LocalizedText;
+  statusNote: LocalizedText;
+  guardianLabel: LocalizedText;
 }
