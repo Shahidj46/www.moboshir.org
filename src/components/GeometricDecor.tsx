@@ -55,12 +55,12 @@ export function SafeImage({
 
 export function ServiceIcon({ type }: { type: 'crescent' | 'graduation' | 'heart' }) {
   if (type === 'crescent') {
-    return <Moon className="w-6 h-6 text-white" strokeWidth={1.75} />;
+    return <Moon className="w-6 h-6 text-current" strokeWidth={1.75} />;
   }
   if (type === 'graduation') {
-    return <GraduationCap className="w-6 h-6 text-white" strokeWidth={1.75} />;
+    return <GraduationCap className="w-6 h-6 text-current" strokeWidth={1.75} />;
   }
-  return <HandHeart className="w-6 h-6 text-white" strokeWidth={1.75} />;
+  return <HandHeart className="w-6 h-6 text-current" strokeWidth={1.75} />;
 }
 
 export function PillarIcon({ id }: { id: 'kalima' | 'namaz' | 'zakat' | 'roza' | 'hajj' }) {

@@ -283,14 +283,10 @@ export function HomeView({
                   : stat.icon === 'award'
                     ? Award
                     : ShieldCheck;
-            const targetPage: PageId =
-              stat.id === 'committee' ? 'transparency' : 'about';
             return (
-              <button
+              <div
                 key={stat.id}
-                type="button"
-                onClick={() => onNavigate(targetPage)}
-                className="group relative overflow-hidden bg-white rounded-xl border border-[#0F5A3C]/12 hover:border-[#D99B1C]/70 px-4 py-6 sm:px-6 sm:py-8 text-center shadow-[0_10px_28px_-18px_rgba(9,56,37,0.22)] hover:shadow-[0_20px_36px_-18px_rgba(9,56,37,0.34)] transition-all duration-200 ease-out hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F5A3C] cursor-pointer"
+                className="group relative overflow-hidden bg-white rounded-xl border border-[#0F5A3C]/12 hover:border-[#D99B1C]/70 px-4 py-6 sm:px-6 sm:py-8 text-center shadow-[0_10px_28px_-18px_rgba(9,56,37,0.22)] hover:shadow-[0_20px_36px_-18px_rgba(9,56,37,0.34)] transition-all duration-200 ease-out hover:-translate-y-1.5 cursor-default"
               >
                 <span
                   className="absolute top-0 inset-x-0 h-[3px] bg-[#0F5A3C] group-hover:bg-[#D99B1C] transition-colors duration-200"
@@ -305,7 +301,7 @@ export function HomeView({
                 <p className="text-xs sm:text-sm font-medium text-[#52615B] group-hover:text-[#1A2420] transition-colors duration-200 leading-snug">
                   {stat.label[lang]}
                 </p>
-              </button>
+              </div>
             );
           })}
         </div>
@@ -330,24 +326,27 @@ export function HomeView({
             {SERVICE_PILLARS.map((pillar) => (
               <div
                 key={pillar.id}
-                className="group bg-white border border-[#0F5A3C]/10 rounded-lg px-8 py-11 text-center shadow-[0_8px_30px_-18px_rgba(9,56,37,0.18)] hover:-translate-y-1 transition-transform duration-200"
+                className="group bg-white hover:bg-[#093825] border border-[#0F5A3C]/10 hover:border-[#EAB335]/80 rounded-lg px-8 py-11 text-center shadow-[0_8px_30px_-18px_rgba(9,56,37,0.18)] hover:shadow-[0_22px_42px_-16px_rgba(9,56,37,0.42)] hover:-translate-y-1.5 transition-all duration-300 ease-out"
               >
                 {/* Framed geometric icon lockup inspired by screenshot 2 */}
                 <div className="relative w-16 h-16 mx-auto mb-7">
                   <div
-                    className="absolute -top-2 -left-2 w-14 h-14 border border-[#093825]/35 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                    className="absolute -top-2 -left-2 w-14 h-14 border border-[#093825]/35 group-hover:border-[#EAB335]/75 transition-all duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
                     aria-hidden="true"
                   />
-                  <div className="relative z-10 w-14 h-14 ml-2 mt-2 bg-[#093825] flex items-center justify-center">
+                  <div className="relative z-10 w-14 h-14 ml-2 mt-2 bg-[#093825] text-white group-hover:bg-[#EAB335] group-hover:text-[#093825] flex items-center justify-center transition-colors duration-300">
                     <ServiceIcon type={pillar.icon} />
                   </div>
                 </div>
 
-                <h3 className="font-display text-xl sm:text-[22px] font-semibold text-[#093825] mb-3">
+                <h3 className="font-display text-xl sm:text-[22px] font-semibold text-[#093825] group-hover:text-[#EAB335] mb-3 transition-colors duration-300">
                   {pillar.title[lang]}
                 </h3>
-                <div className="w-10 h-0.5 bg-[#D99B1C] mx-auto mb-4" aria-hidden="true" />
-                <p className="text-[#52615B] text-[15px] leading-relaxed">
+                <div
+                  className="w-10 group-hover:w-16 h-0.5 bg-[#D99B1C] group-hover:bg-[#EAB335] mx-auto mb-4 transition-all duration-300"
+                  aria-hidden="true"
+                />
+                <p className="text-[#52615B] group-hover:text-white/90 text-[15px] leading-relaxed transition-colors duration-300">
                   {pillar.description[lang]}
                 </p>
               </div>
